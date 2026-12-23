@@ -1,4 +1,4 @@
-public class Director extends Person{
+public class Director extends Person {
 
     private final int numberOfShows; // количество поставленных спектаклей
 
@@ -12,7 +12,7 @@ public class Director extends Person{
         return "Режиссер: " + super.getName() + " " + super.getSurname();
     }
 
-    public int getNumberOfShows(){
+    public int getNumberOfShows() {
         return this.numberOfShows;
     }
 

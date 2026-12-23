@@ -1,6 +1,6 @@
 import java.util.Objects;
 
-public class Actor extends Person{
+public class Actor extends Person {
 
     private final int height; // рост актера
 
@@ -23,11 +23,11 @@ public class Actor extends Person{
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), height);
+        return Objects.hash(super.getName(), super.getSurname(), height);
     }
 
     @Override
     public String toString() {
-        return super.getName() + " " + super.getSurname() + " (" + this.getHeight() +" см.)";
+        return super.getName() + " " + super.getSurname() + " (" + this.getHeight() + " см.)";
     }
 }

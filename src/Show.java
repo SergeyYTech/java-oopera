@@ -10,7 +10,14 @@ public class Show {
         this.title = title;
         this.director = director;
         this.duration = duration;
-        this.listOfActors = listOfActors;
+        this.listOfActors = new ArrayList<>(listOfActors);
+    }
+
+    public Show(String title, int duration, Director director) {
+        this.title = title;
+        this.director = director;
+        this.duration = duration;
+        this.listOfActors = new ArrayList<>();
     }
 
     public void printListOfActors() {
@@ -26,23 +33,12 @@ public class Show {
 
     public void addNewActorToShow(Actor addActor) {
 
-        if (!this.getListOfActors().isEmpty()) {
-            boolean isActor = false;
-            for (Actor actor : this.getListOfActors()) {
-                if (actor.equals(addActor)) {
-                    isActor = true;
-                    break;
-                }
-            }
-
-            if (isActor) {
-                System.out.println("Актёр не будет добавляться. Он уже в списке актеров спектакля.");
-            } else {
-                listOfActors.add(addActor);
-            }
-        } else {
+        if (!listOfActors.contains(addActor)) {
             listOfActors.add(addActor);
+        } else {
+            System.out.println("Актёр не будет добавляться. Он уже в списке актеров спектакля.");
         }
+
     }
 
     public int getDuration() {
@@ -57,26 +53,31 @@ public class Show {
         return listOfActors;
     }
 
-    public void removeActorFromShow(Actor NewActor, String surnameOldActor) {
+    public void replaceActor(Actor newActor, String surnameOldActor) {
 
-        if (!this.getListOfActors().isEmpty()) {
+        if (!listOfActors.contains(newActor)) {
 
-            int index = -1;
-            for (int i = 0; i < this.getListOfActors().size(); i++) {
-                if (this.getListOfActors().get(i).getSurname().equals(surnameOldActor)) {
-                    index = i;
+            if (!listOfActors.isEmpty()) {
+
+                int index = -1;
+                for (int i = 0; i < listOfActors.size(); i++) {
+                    if (listOfActors.get(i).getSurname().equals(surnameOldActor)) {
+                        index = i;
+                    }
                 }
+
+                if (index < 0) {
+                    System.out.println("Актёр с фамилией " + surnameOldActor + " отсутствует!");
+                } else {
+                    listOfActors.remove(index);
+                    listOfActors.add(newActor);
+                    System.out.println("Актёра с фамилией " + surnameOldActor + " заменили на " + newActor.getSurname());
+                }
+            } else {
+                System.out.println("Список с актерами пуст!");
             }
 
-            if (index < 0) {
-                System.out.println("Актёр с фамилией " + surnameOldActor + " отсутствует!");
-            } else {
-                listOfActors.remove(index);
-                listOfActors.add(NewActor);
-                System.out.println("Актёра с фамилией " + surnameOldActor + " заменили на " + NewActor.getSurname());
-            }
-        } else {
-            System.out.println("Список с актерами пуст!");
         }
+
     }
 }

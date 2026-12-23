@@ -1,10 +1,10 @@
-public class Ballet extends MusicalShow{
+public class Ballet extends MusicalShow {
 
     private final Person choreographer;
 
     public Ballet(MusicalShow musicalShow, Person choreographer) {
-        super(musicalShow.getTitle(),musicalShow.getDuration(),musicalShow.getDirector(),
-                musicalShow.getListOfActors(),musicalShow.getMusicAuthor(),musicalShow.getLibrettoText());
+        super(musicalShow.getTitle(), musicalShow.getDuration(), musicalShow.getDirector(),
+                musicalShow.getListOfActors(), musicalShow.getMusicAuthor(), musicalShow.getLibrettoText());
         this.choreographer = choreographer;
     }
 
