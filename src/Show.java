@@ -50,33 +50,33 @@ public class Show {
     }
 
     public ArrayList<Actor> getListOfActors() {
-        return listOfActors;
+        return new ArrayList<>(listOfActors);
     }
 
     public void replaceActor(Actor newActor, String surnameOldActor) {
 
-        if (!listOfActors.contains(newActor)) {
+        if (!listOfActors.isEmpty()) {
 
-            if (!listOfActors.isEmpty()) {
-
-                int index = -1;
-                for (int i = 0; i < listOfActors.size(); i++) {
-                    if (listOfActors.get(i).getSurname().equals(surnameOldActor)) {
-                        index = i;
-                    }
+            int index = -1;
+            for (int i = 0; i < listOfActors.size(); i++) {
+                if (listOfActors.get(i).getSurname().equals(surnameOldActor)) {
+                    index = i;
                 }
+            }
 
-                if (index < 0) {
-                    System.out.println("Актёр с фамилией " + surnameOldActor + " отсутствует!");
-                } else {
+            if (index < 0) {
+                System.out.println("Актёр с фамилией " + surnameOldActor + " отсутствует!");
+            } else {
+                if (!listOfActors.contains(newActor)) {
                     listOfActors.remove(index);
                     listOfActors.add(newActor);
                     System.out.println("Актёра с фамилией " + surnameOldActor + " заменили на " + newActor.getSurname());
+                } else {
+                    System.out.println("Новый актёр с фамилией " + newActor.getSurname() + " в списках. Изменения отсутствовали!");
                 }
-            } else {
-                System.out.println("Список с актерами пуст!");
             }
-
+        } else {
+            System.out.println("Список с актерами пуст!");
         }
 
     }

@@ -19,8 +19,6 @@ public class Theatre {
 
         System.out.println("--------Формируем списки актеров--------");
         ArrayList<Actor> listOfActors1 = new ArrayList<>();
-        ArrayList<Actor> listOfActors2 = new ArrayList<>();
-        ArrayList<Actor> listOfActors3 = new ArrayList<>();
         System.out.println("----------------------------------------");
 
         System.out.println("Создаем директора, музыкантов и хореографа");
@@ -41,7 +39,6 @@ public class Theatre {
         System.out.println("Режиссер балета с названием " + ballet.getTitle() + " ---> " + ballet.getDirector());
         System.out.println("Режиссер оперы с названием " + opera.getTitle() + " ---> " + opera.getDirector());
         System.out.println("----------------------------------------");
-
 
         System.out.println("----------------------------------------");
         System.out.println("----------------------------------------");
@@ -89,6 +86,7 @@ public class Theatre {
         System.out.println("----------------------------------------");
 
         ballet.replaceActor(actor3, "Алексеев");
+        ballet.replaceActor(actor3, "Сидорова");
         ballet.printListOfActors();
 
         System.out.println("----------------------------------------");
