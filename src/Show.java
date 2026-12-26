@@ -68,8 +68,7 @@ public class Show {
                 System.out.println("Актёр с фамилией " + surnameOldActor + " отсутствует!");
             } else {
                 if (!listOfActors.contains(newActor)) {
-                    listOfActors.remove(index);
-                    listOfActors.add(newActor);
+                    listOfActors.set(index, newActor);
                     System.out.println("Актёра с фамилией " + surnameOldActor + " заменили на " + newActor.getSurname());
                 } else {
                     System.out.println("Новый актёр с фамилией " + newActor.getSurname() + " в списках. Изменения отсутствовали!");

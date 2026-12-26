@@ -41,12 +41,6 @@ public class Theatre {
         System.out.println("----------------------------------------");
 
         System.out.println("----------------------------------------");
-        System.out.println("----------------------------------------");
-        System.out.println("----------------------------------------");
-
-        System.out.println("----------------------------------------");
-        System.out.println("----------------------------------------");
-        System.out.println("----------------------------------------");
 
         show.addNewActorToShow(actor1);
         show.printListOfActors();
@@ -89,10 +83,6 @@ public class Theatre {
         ballet.replaceActor(actor3, "Сидорова");
         ballet.printListOfActors();
 
-        System.out.println("----------------------------------------");
-        System.out.println("----------------------------------------");
-        System.out.println("----------------------------------------");
-        System.out.println("----------------------------------------");
         System.out.println("----------------------------------------");
 
         ballet.printLibrettoText();
